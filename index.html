@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Reestruturação - D.P.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #111827;      /* Fundo principal (quase preto) */
+            --bg-secondary: #1f2937;   /* Fundo do "documento" (cinza-azulado escuro) */
+            --border-color: #374151;   /* Cor da borda sutil */
+            --text-primary: #f3f4f6;   /* Texto principal (branco suave) */
+            --text-secondary: #9ca3af; /* Texto secundário (cinza) */
+            --accent-blue: #3b82f6;    /* Azul para Nível 1 e títulos */
+            --accent-yellow: #f59e0b;  /* Amarelo para Nível 2 */
+            --accent-red: #ef4444;     /* Vermelho para Nível 3 e "A Lei" */
+            --accent-red-dark: #450a0a;/* Fundo da caixa de lei */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            overflow: hidden; /* Para conter os cantos arredondados */
+        }
+
+        .memo-header {
+            padding: 30px 40px;
+            background-color: rgba(0,0,0,0.1);
+            border-bottom: 2px solid var(--accent-blue);
+            text-align: center;
+        }
+        
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            fill: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+
+        .memo-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin: 5px 0 0 0;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            stroke: var(--accent-blue);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        p, ol li, ul li {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        
+        ol, ul {
+            padding-left: 20px;
+        }
+        
+        strong {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* A "LEI" - Caixa de Advertência */
+        .law-box {
+            background-color: var(--accent-red-dark);
+            border: 1px solid var(--accent-red);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+        }
+        .law-box h2 {
+            color: var(--accent-red);
+            border: none;
+            margin-top: 0;
+            padding-bottom: 0;
+        }
+        .law-box h2 .icon {
+            stroke: var(--accent-red);
+        }
+        .law-box strong {
+            color: #fecaca; /* Vermelho claro para destaque */
+        }
+        .law-box p, .law-box li {
+            color: var(--text-primary);
+        }
+        .law-box code {
+            background-color: #991b1b;
+            color: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* Cartões de Nível MDO */
+        .mdo-level {
+            background-color: #2a374a; /* Um tom mais claro que o bg-secondary */
+            border: 1px solid var(--border-color);
+            border-top-width: 4px;
+            border-radius: 8px;
+            margin: 20px 0;
+            padding: 25px;
+        }
+        
+        .mdo-level-1 { border-top-color: var(--accent-blue); }
+        .mdo-level-2 { border-top-color: var(--accent-yellow); }
+        .mdo-level-3 { border-top-color: var(--accent-red); }
+
+        .mdo-level h3 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .mdo-level-1 h3 { color: var(--accent-blue); }
+        .mdo-level-1 h3 .icon { stroke: var(--accent-blue); }
+        .mdo-level-2 h3 { color: var(--accent-yellow); }
+        .mdo-level-2 h3 .icon { stroke: var(--accent-yellow); }
+        .mdo-level-3 h3 { color: var(--accent-red); }
+        .mdo-level-3 h3 .icon { stroke: var(--accent-red); }
+
+        .mdo-level ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .mdo-level li {
+            position: relative;
+            padding-left: 30px;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+        /* Marcador de lista customizado (bullet) */
+        .mdo-level li::before {
+            content: '»';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            font-size: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .mdo-level-1 li::before { color: var(--accent-blue); }
+        .mdo-level-2 li::before { color: var(--accent-yellow); }
+        .mdo-level-3 li::before { color: var(--accent-red); }
+
+        .complementar-list li {
+            background-color: #2a374a;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--accent-blue);
+        }
+        
+        .complementar-list code {
+            background-color: #374151;
+            color: #a5b4fc;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .conclusion {
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .conclusion p {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        .conclusion strong {
+            color: #93c5fd; /* Azul claro */
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="memo-header">
+            <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.927 0l-6 3.75A.75.75 0 004.5 6.75v8.5c0 .531.115 1.036.326 1.487l.003.006c.214.45.51.85.87 1.185.358.336.78.597 1.24.782.46.185.955.29 1.474.29h.093c.518 0 1.014-.105 1.474-.29.46-.185.882-.446 1.24-.782.358-.336.657-.735.87-1.185l.003-.006a2.625 2.625 0 00.326-1.487v-8.5A.75.75 0 0018 6.036l-6-3.75zM10.5 16.5c0-1.5 1.5-3 3-3s3 1.5 3 3v.5c0 1.38-1.12 2.5-2.5 2.5h-1c-1.38 0-2.5-1.12-2.5-2.5v-.5zM10.5 10.5A2.25 2.25 0 1115 12.75 2.25 2.25 0 0110.5 10.5z" clip-rule="evenodd" />
+            </svg>
+            <h1>MEMORANDO INTERNO</h1>
+            <p>DEPARTAMENTO DE POLÍCIA CIVIL</p>
+        </div>
+
+        <div class="content">
+            <p style="font-size: 1.1rem;"><strong>PARA:</strong> Alto Comando</p>
+            <p style="font-size: 1.1rem;"><strong>ASSUNTO:</strong> Proposta de Reestruturação e Implementação do Sistema MDO</p>
+            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 25px 0;">
+
+            <h2>
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                1. OBJETIVO DA PROPOSTA
+            </h2>
+
+            <p>Esta proposta visa solucionar dois problemas crônicos da Civil:</p>
+            <ol>
+                <li><strong>Baixo Contingente:</strong> Média atual de 27 online, quando a meta exigida pela prefeitura é 40+.</li>
+                <li><strong>Ociosidade ("Corpo Mole"):</strong> Falta de produtividade e resistência ao recrutamento por parte de cargos veteranos (Nível 2 e 3), que não auxiliam no crescimento da corporação.</li>
+            </ol>
+            <p>A solução é implementar um sistema de <strong>Metas Diárias Obrigatórias (MDO)</strong> com uma política de "tolerância zero" à ociosidade, garantindo que o departamento funcione 24/7, com alto contingente e excelência em todas as subdivisões.</p>
+
+            
+            <div class="law-box">
+                <h2>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                    2. A "LEI" (Sistema de Punição "3 Strikes")
+                </h2>
+                <p>Esta é a regra central que garante o cumprimento das metas. <strong>"Corpo mole" não será tolerado.</strong></p>
+                <ul>
+                    <li><strong>O Controle:</strong> Fica criado o canal <code>#controle-metas-diario</code>. É <strong>obrigatório</strong> que todo membro poste seu resumo de cumprimento de metas (com provas/prints) antes de deslogar.</li>
+                    <li><strong>A Advertência (ADV):</strong> Ficar <strong>3 dias seguidos</strong> sem registro no canal, e sem justificativa válida postada em <code>#justificativas</code>, resulta em <strong>1 ADV (Advertência) por Ociosidade.</strong></li>
+                    <li><strong>A Exoneração:</strong> Acumular <strong>3 ADVs</strong> = <strong>Exoneração imediata.</strong></li>
+                </ul>
+            </div>
+
+            <h2>
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                3. METAS DIÁRIAS OBRIGATÓRIAS (MDO) POR NÍVEL
+            </h2>
+
+            <div class="mdo-level mdo-level-1">
+                <h3>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                    Nível 1: LINHA DE FRENTE (Estagiário, Aluno, Agente)
+                </h3>
+                <p><strong>Foco:</strong> Movimentar a DP e a cidade. Base para subdivisões de patrulha (ex: GMT).</p>
+                <ul>
+                    <li><strong>Meta Diária Obrigatória:</strong> 4 Prisões (Registradas).</li>
+                </ul>
+            </div>
+
+            <div class="mdo-level mdo-level-2">
+                <h3>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                    Nível 2: INVESTIGAÇÃO & RECRUTAMENTO (Ag. Especial, Perito, Investigador)
+                </h3>
+                <p><strong>Foco:</strong> RP de elite (base para D.I.P., GRAER) e Recrutamento Agressivo Obrigatório.</p>
+                <ul>
+                    <li><strong>Meta Diária Obrigatória:</strong> 2 Recrutamentos Aprovados (Registrados).</li>
+                    <li><strong>Meta Diária Obrigatória:</strong> 30 minutos de Plantão no Pier (Rodízio obrigatório, registro de início/fim).</li>
+                    <li><strong>Meta Diária Obrigatória:</strong> 1 Ação de Investigação/RP (Laudo, Relatório, Inquérito, etc. registrado).</li>
+                </ul>
+            </div>
+
+            <div class="mdo-level mdo-level-3">
+                <h3>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.31h5.418a.562.562 0 01.31.95l-4.387 3.188a.563.563 0 00-.182.523l1.634 5.031a.562.562 0 01-.812.622l-4.387-3.188a.563.563 0 00-.65 0l-4.387 3.188a.562.562 0 01-.812-.622l1.634-5.03a.563.563 0 00-.182-.523L2.34 9.869a.562.562 0 01.31-.95h5.418a.563.563 0 00.475-.31L11.48 3.5z" /></svg>
+                    Nível 3: COMANDO & GESTÃO (Inspetor, Escrivão, Diretor, Delegado)
+                </h3>
+                <p><strong>Foco:</strong> Dar o exemplo no recrutamento e garantir que <strong>TODAS</strong> as subdivisões funcionem com excelência e volume.</p>
+                <ul>
+                    <li><strong>Meta Diária Obrigatória:</strong> 2 Recrutamentos Aprovados (Registrados).</li>
+                    <li><strong>Meta Diária Obrigatória:</strong> 1 Operação ou Atividade Diária (Organizar e liderar Blitz, Treinamento, GAT, etc.).</li>
+                    <li><strong>Meta Diária Obrigatória (Gestão de Subdivisão):</strong> Postar "Relatório de Gestão" diário, provando auditoria e atividade de <strong>pelo menos duas</strong> subdivisões (GRAER, SPEED, ELITE, GMT, PQD, D.I.P., PRISÃO).</li>
+                    <li><strong>Meta Diária Obrigatória (Auditoria & Cobrança):</strong> Aplicar ADVs e garantir 100% da escala do Pier. Se a escala falhar, o Comando é responsabilizado.</li>
+                </ul>
+            </div>
+
+            <h2>
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                4. MEDIDAS COMPLEMENTARES
+            </h2>
+            <ul class="complementar-list">
+                <li><strong>Incentivo:</strong> Manter o bônus de <strong>$1.5 Milhão</strong> por recruta aprovado. Aplicável a todos os níveis, mesmo sendo obrigatório para Nível 2 e 3.</li>
+                <li><strong>Justificativas:</strong> O canal <code>#justificativas</code> deve ser usado para aprovar ausências (viagens, problemas pessoais). Membros com ausência aprovada não recebem ADV.</li>
+            </ul>
+
+            <div class="conclusion">
+                <p><strong>CONCLUSÃO:</strong> Este plano transfere a responsabilidade do crescimento da Civil para quem <strong>deve</strong> tê-la: os cargos veteranos e o Comando (Nível 2 e 3). Ele elimina a ociosidade, força o recrutamento ativo e garante que todas as subdivisões tenham membros e propósito, resultando em um departamento ativo, com alto contingente e excelência operacional.</p>
+            </div>
+
+            <div class="footer">
+                <p>Proposta sujeita à análise e aprovação do Alto Comando.</p>
+                <p>&copy; 2025 DPC - Divisão de Planejamento Estratégico</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
